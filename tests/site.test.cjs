@@ -8,5 +8,7 @@ for(const file of ['index.html','estudio.html','visualizacion.html','simulacion.
 const page=fs.readFileSync(path.join(root,'estudio.html'),'utf8');
 for(const key of Object.keys(require('../study-engine.js').defaults))if(key!=='loads')assert(page.includes('id="'+key+'"'),'Falta entrada '+key);
 assert(!page.includes('C:/'));assert(!page.includes('file://'));
-for(const src of ['study-catalog.js','study-engine.js','study-app.js','study-report.js','study-math.js'])assert(page.includes(src+'?v=5.0.0'));
+for(const src of ['study-catalog.js','study-engine.js','study-app.js','study-math.js'])assert(page.includes(src+'?v=5.0.0'));
 console.log('Sitio OK: enlaces locales, recursos incluidos, formularios completos, versiones e IDs únicos.');
+
+for(const src of ['study-report.js','study-report-equations.js'])assert(page.includes(src+'?v=5.0.1'));

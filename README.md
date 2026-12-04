@@ -49,3 +49,7 @@ Se verificaron escenarios incompatibles, cero consumo, cero tarifa, exceso por l
 ## Publicación
 
 GitHub Pages sirve `main` desde la raíz. No se requiere compilar. Los recursos relacionados de la V5 llevan el mismo identificador de versión para evitar mezclar HTML reciente con JavaScript antiguo. Al modificarlos, actualizar sus URL conjuntamente. Conservar `assets/`, `vendor/` y `.nojekyll`.
+
+### Anexo de ecuaciones V5.0.1
+
+La vista previa y el PDF contienen 45 ecuaciones del archivo modelos-v5.tex, separadas por renglón y agrupadas en ocho temas. La vista previa conserva KaTeX/MathML; el PDF inserta representaciones matemáticas de alta resolución con fracciones, subíndices, sumatorias y símbolos. Los recursos se pre-renderizan y se incluyen en study-report-equations.js; no se necesita una conexión a un servicio de LaTeX. El cambio es de presentación y no modifica el motor ni las cifras del estudio.
