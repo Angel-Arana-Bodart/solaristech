@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
+const root=path.resolve(__dirname,'..');
+for(const file of ['index.html','estudio.html','visualizacion.html','simulacion.html']){
+ const html=fs.readFileSync(path.join(root,file),'utf8'),ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(ids.length,new Set(ids).size,'IDs duplicados en '+file);
+ for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g)){const url=match[1];if(/^(?:https?:|data:|#)/.test(url))continue;const target=url.split(/[?#]/)[0];assert(fs.existsSync(path.join(root,target)),file+' requiere '+target);}
+ assert(html.includes('V5.0'),'Versión inconsistente en '+file);
+}
+const page=fs.readFileSync(path.join(root,'estudio.html'),'utf8');
+for(const key of Object.keys(require('../study-engine.js').defaults))if(key!=='loads')assert(page.includes('id="'+key+'"'),'Falta entrada '+key);
+assert(!page.includes('C:/'));assert(!page.includes('file://'));
+for(const src of ['study-catalog.js','study-engine.js','study-app.js','study-report.js','study-math.js'])assert(page.includes(src+'?v=5.0.0'));
+console.log('Sitio OK: enlaces locales, recursos incluidos, formularios completos, versiones e IDs únicos.');

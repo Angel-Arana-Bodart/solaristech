@@ -1,0 +1,60 @@
+% Consumo y demanda
+\[E_i=\frac{n_i P_i t_i}{1000}\]
+\[E_d=\sum_i E_i\]
+\[P_{dem}=f_s\sum_i n_iP_i\]
+\[E_{c,a}=E_d D\]
+
+% Dimensionamiento y conexiones
+\[N_{min}=\left\lceil\frac{E_d}{0.730\,HSP\,PR}\right\rceil\]
+\[N=N_s N_p N_{MPPT}\]
+\[P_{FV}=0.730N\quad[\mathrm{kWp}]\]
+\[V_{mp}=N_s V_{mp,m}\]
+\[I_{mp,MPPT}=N_p I_{mp,m}F_G\]
+
+% Temperatura y límites
+\[V_{oc,frio}=N_s V_{oc,m}[1+\beta_{Voc}(T_{min}-25)]\]
+\[V_{mp}(T)=N_sV_{mp,m}[1+\beta_{Vmp}(T-25)]\]
+\[I_{sc,dis}=N_p I_{sc,m}F_G[1+\alpha_{Isc}(T_{max}-25)]\]
+\[V_{oc,frio}<V_{CC,max}\]
+\[V_{MPPT,min}\leq V_{mp,caliente}\]
+\[V_{mp,frio}\leq V_{MPPT,max}\]
+
+% Generación y uso de energía
+\[P_{CA,eq}=\min(P_{FV}PR,P_{inv})\]
+\[E_{FV,d}=P_{CA,eq}HSP\]
+\[E_{FV,a}=365E_{FV,d}\]
+\[E_{despl}=D\min\left(E_d,E_{FV,d}\frac{u}{100}\right)\]
+
+% Baterías y autonomía
+\[DoD_{ef}=\min\left(DoD,\frac{E_{util,ficha}}{E_{nom}}\right)\]
+\[E_{banco,req}=\frac{E_d A}{DoD_{ef}\eta_b}\]
+\[I_{banco,req}=\frac{P_{dem}}{\eta_b V_{bat,min}}\]
+\[N_{bat}=\max\left(\left\lceil\frac{E_{banco,req}}{E_{nom}}\right\rceil,\left\lceil\frac{I_{banco,req}}{I_{mod}}\right\rceil,\left\lceil\frac{P_{dem}/1000}{\eta_b P_{mod}}\right\rceil\right)\]
+\[E_{util,CA}=N_{bat}\min(E_{nom}DoD,E_{util,ficha})\eta_b\]
+\[A_{real}=\frac{E_{util,CA}}{E_d}\]
+\[t_{respaldo}=\frac{E_{util,CA}}{P_{dem}/1000}\]
+
+% Espacio y sombra
+\[0<B_{disp}\leq B_{total}\]
+\[0<A_{disp}\leq A_{total}\]
+\[B_{util}=B_{disp}-2r\]
+\[A_{util}=A_{disp}-2r\]
+\[d=L\cos\beta\]
+\[g_{fila}=\max\left(g_{min},\frac{L\sin\beta}{\tan\alpha}\right)\]
+\[N_{cabida}=n_{filas}n_{columnas}\]
+\[x_{decimal}=\frac{\lceil10x\rceil}{10}\]
+
+% Inversión y recuperación
+\[N_{compra}=34\left\lceil\frac{N}{34}\right\rceil\quad\mathrm{(catalogo)}\]
+\[C_0=\sum_j q_j c_j\]
+\[S_{bruto}=E_{despl}\tau\]
+\[S_{neto}=S_{bruto}-M\]
+\[TR=\frac{C_0}{S_{neto}}\quad(S_{neto}>0)\]
+
+% Fundamentos de circuitos
+\[V=IR\quad\mathrm{(resistor\ ohmico)}\]
+\[P=VI\]
+\[\sum I_{nodo}=0\]
+\[\sum V_{malla}=0\]
+\[E=\int P(t)\,dt\]
+\[1\,\mathrm{kWh}=3.6\times10^6\,\mathrm{J}\]
