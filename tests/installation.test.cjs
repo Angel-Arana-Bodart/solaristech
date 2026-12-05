@@ -31,3 +31,18 @@ for(const mount of ['tilted','flush'])for(const target of [2,3,7,14,20,100])for(
 assert(!E.ideal({...D,target:1}).valid);assert(!E.ideal({...D,pr:NaN}).valid);
 assert(!E.analyze({totalBase:10,totalWidth:8,availableBase:8,availableWidth:10},D).valid);
 console.log('OK: espacio ideal, mínimo entre retículas evaluadas, igualdad, décimas y tolerancia.');
+
+// Visualizacion uses two equal strings on independent MPPTs, each <=500 V cold.
+const policy={twoChains:true},large={totalBase:60,totalWidth:60,availableBase:60,availableWidth:60};
+for(const tmin of [-40,-20,0,25])for(const target of [4,5,7,14,18,20,100]){
+ const o={...D,minTemperature:tmin,target},a=E.analyze(large,o,policy);
+ assert(a.valid&&a.energyEligible);assert.equal(a.strings.length,2);assert.equal(a.strings[0],a.strings[1]);
+ assert(a.strings.every(n=>n*E.panel.voc*(1+E.panel.betaVoc*(tmin-25))<=500));assert(a.installed<=target);
+ const ideal=E.ideal(o,policy);assert(ideal.valid,ideal.message);
+ const b=E.analyze(ideal.values,o,policy);assert(b.layout.rows>=2);assert.equal(b.installed,a.installed);
+}
+assert.deepEqual(E.analyze(large,D,policy).strings,[7,7]);
+assert.equal(E.analyze(large,D,policy).maxElectrical,18);
+assert.equal(E.analyze(large,{...D,target:15},policy).installed,14);
+assert(!E.ideal({...D,target:1},policy).valid);
+console.log('OK: two independent MPPT strings, cold 500 V limit and ideal with two rows.');

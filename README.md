@@ -53,3 +53,11 @@ GitHub Pages sirve `main` desde la raíz. No se requiere compilar. Los recursos 
 ### Anexo de ecuaciones V5.0.1
 
 La vista previa y el PDF contienen 45 ecuaciones del archivo modelos-v5.tex, separadas por renglón y agrupadas en ocho temas. La vista previa conserva KaTeX/MathML; el PDF inserta representaciones matemáticas de alta resolución con fracciones, subíndices, sumatorias y símbolos. Los recursos se pre-renderizan y se incluyen en study-report-equations.js; no se necesita una conexión a un servicio de LaTeX. El cambio es de presentación y no modifica el motor ni las cifras del estudio.
+
+## V5.1 · Intro, tema y visualización de dos cadenas
+
+La portada presenta un sol naranja que ilumina un panel, lo rodea y da paso al logo actual. Se muestra una vez por sesión, puede omitirse con el botón o Escape y repetirse desde el pie. Respeta movimiento reducido. El modo oscuro es compartido por las cuatro páginas, sigue inicialmente al sistema y conserva la elección explícita en este navegador; el PDF sigue usando una presentación clara para impresión.
+
+Visualización ahora usa dos cadenas de igual longitud en MPPT independientes. No se conectan físicamente en paralelo en una única entrada: eso sumaría corrientes y excedería los límites del inversor. Se limita Voc en frío a 500 V por cadena y se ajustan las cantidades impares a pares. El espacio ideal usa al menos dos filas, conservando reservas, sombra y redondeo a décimas. A 0 °C, cada cadena admite como máximo nueve módulos y se proponen hasta 18; el arreglo de referencia es 7 + 7. El estudio V5 mantiene su dimensionamiento independiente y sus comprobaciones propias; no se altera silenciosamente su cálculo por esta política del laboratorio de Visualización.
+
+La escena de fotones tiene un sol ilustrado y una capa activa con apariencia de panel. La decoración no cambia el modelo óptico ni los colores de longitud de onda. Se conservan pausa, movimiento reducido, reflexión, absorción, transmisión, umbral y contadores. Es un corte didáctico de semiconductor; no se afirma que la luz transmitida atraviese todos los materiales de un módulo comercial.
