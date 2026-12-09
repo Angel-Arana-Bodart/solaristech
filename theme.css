@@ -38,3 +38,5 @@
 .brand{flex-shrink:0}.version{white-space:nowrap;flex-shrink:0}
 [data-theme="dark"] #theoretical-comparison div[style*="background"]{background:#102a3e!important;border-color:#345267!important}
 [data-theme="dark"] #theoretical-comparison rect[fill="#e5edf2"]{fill:#29485e}
+
+.footer-project-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.footer-project-actions a{text-decoration:none;font-size:13px}footer{flex-wrap:wrap}

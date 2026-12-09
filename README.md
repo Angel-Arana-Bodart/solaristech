@@ -61,3 +61,6 @@ La portada presenta un sol naranja que ilumina un panel, lo rodea y da paso al l
 Visualización ahora usa dos cadenas de igual longitud en MPPT independientes. No se conectan físicamente en paralelo en una única entrada: eso sumaría corrientes y excedería los límites del inversor. Se limita Voc en frío a 500 V por cadena y se ajustan las cantidades impares a pares. El espacio ideal usa al menos dos filas, conservando reservas, sombra y redondeo a décimas. A 0 °C, cada cadena admite como máximo nueve módulos y se proponen hasta 18; el arreglo de referencia es 7 + 7. El estudio V5 mantiene su dimensionamiento independiente y sus comprobaciones propias; no se altera silenciosamente su cálculo por esta política del laboratorio de Visualización.
 
 La escena de fotones tiene un sol ilustrado y una capa activa con apariencia de panel. La decoración no cambia el modelo óptico ni los colores de longitud de onda. Se conservan pausa, movimiento reducido, reflexión, absorción, transmisión, umbral y contadores. Es un corte didáctico de semiconductor; no se afirma que la luz transmitida atraviese todos los materiales de un módulo comercial.
+
+## V5.2
+Flyer educativo con imagen proporcionada, resumen de SolarisTech y descarga. Línea de tiempo de 21 solicitudes y aclaraciones accesible junto a Repetir intro. Navegación y estilos compatibles con ambos temas.
